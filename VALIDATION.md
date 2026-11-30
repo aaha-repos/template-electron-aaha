@@ -5,8 +5,9 @@
 - On Fedora 45 x86_64, `npm ci` and `npm run check:template` succeeded. `npm test` passed **40/40** tests with a temporary Minisign 0.12 executable supplied on `PATH`.
 - The full `npm audit --audit-level=high` gate passed with **0 high/critical and 6 moderate affected-package entries**, all propagated from the remaining minimatch advisory.
 - A disposable configured app completed `bash build.sh` on Fedora 45 x86_64. It produced exactly one AppImage, and the generated SHA-256 manifest verified successfully. Its `BUILDINFO.json` recorded Electron 44.11.6, Chromium 152.0.7977.169, bundled Node 24.22.3 and electron-builder 26.18.1.
+- [GitHub-hosted Ubuntu 24.04 validation](https://github.com/aaha-repos/template-electron-aaha/actions/runs/46367861221) passed `npm ci`, `npm run check:template`, `npm test`, and `npm audit --audit-level=high` for the stack update.
 
-No GitHub-hosted Ubuntu workflow, signed release, installed-app GUI, or real-service flow was validated for this update. A local Podman Ubuntu container was unavailable. The Fedora packaging check does not establish compatibility on other supported hosts.
+No signed release, installed-app GUI, or real-service flow was validated for this update. A local Podman Ubuntu container was unavailable. The Fedora packaging check does not establish compatibility on other supported hosts.
 
 ## Historical validation — 2026-10-08
 
