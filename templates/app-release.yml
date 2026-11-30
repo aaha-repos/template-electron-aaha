@@ -24,6 +24,23 @@ jobs:
       TAG: ${{ inputs.tag }}
       PRERELEASE: ${{ inputs.prerelease }}
     steps:
+      - name: Ensure patched GitHub CLI
+        run: |
+          set -euo pipefail
+          [[ "$(dpkg --print-architecture)" == amd64 ]]
+          current=""
+          if command -v gh >/dev/null 2>&1; then
+            current="$(gh --version 2>/dev/null | sed -n '1s/^gh version \([0-9][0-9.]*\).*/\1/p' || true)"
+          fi
+          if [[ -z "$current" ]] || ! dpkg --compare-versions "$current" ge 2.106.0; then
+            package="$RUNNER_TEMP/gh_2.106.0_linux_amd64.deb"
+            curl -fsSL -o "$package" https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_linux_amd64.deb
+            printf '%s  %s\n' d76d387b8fe7619b9b7bfdf40883fa2b38f6e80cf773a3f4b1fcd5e8070ab346 "$package" | sha256sum -c -
+            sudo apt-get install -y "$package"
+          fi
+          current="$(gh --version | sed -n '1s/^gh version \([0-9][0-9.]*\).*/\1/p')"
+          dpkg --compare-versions "$current" ge 2.106.0
+          gh --version
       - name: Resolve tag to a full commit
         id: target
         run: |
@@ -38,9 +55,20 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: 24.21.0
+          node-version: 24.22.3
           cache: npm
-      - run: sudo apt-get update && sudo apt-get install -y imagemagick minisign
+      - name: Install and inspect release tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y imagemagick minisign
+          if command -v magick >/dev/null 2>&1; then
+            magick -version
+          else
+            convert -version
+          fi
+          minisign -v
+          dpkg-query -W -f='${Package} ${Version}\n' imagemagick minisign
       - name: Validate, sign, and publish
         env:
           MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}

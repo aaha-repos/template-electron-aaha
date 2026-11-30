@@ -1,4 +1,18 @@
-# Dependency validation — 2026-10-08
+# Dependency validation
+
+## Current lockfile — 2026-11-29
+
+The exact pins are Node 24.22.3 / npm 11.19.1, Electron 44.11.6, electron-builder 26.18.1 and @electron/fuses 2.1.3. The committed lockfile selects undici 7.30.2 and 6.29.1 and fast-uri 3.1.9. The local AppImage build's `BUILDINFO.json` recorded Electron's bundled Chromium 152.0.7977.169 and Node 24.22.3. Ordinary builds use `npm ci`.
+
+The live full `npm audit --audit-level=high` gate exits successfully: **0 high/critical, 6 moderate affected-package entries**. All six moderate entries propagate the [minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249) through electron-builder's build dependencies, including minimatch 9.0.9 and 10.2.6. The audit tool proposes downgrading electron-builder to 25.1.0; that is not an acceptable automatic remediation. A disposable generated AppImage built on Fedora 45; see [dated validation](VALIDATION.md) for its checks and limits.
+
+Validation and release workflows remain on GitHub-hosted Ubuntu **24.04** with Node 24.22.3. Release jobs check for GitHub CLI **2.106.0 or newer** before tag access and log the installed GitHub CLI, ImageMagick and Minisign versions. Ubuntu 24.04's package catalog still lists ImageMagick 6.9.12.98 and Minisign 0.11; the actual runner versions are logged. [Ubuntu's ImageMagick notice](https://ubuntu.com/security/notices/USN-8859-1) lists some 24.04 fixes through ESM Apps. Exposure depends on whether an untrusted image can enter the project-controlled icon source, and these workflow checks do not establish that the runner's ImageMagick package includes those fixes. Minisign 0.11 remains a maintenance difference from upstream 0.12, not an established security finding.
+
+Every generated application's own lockfile still needs its own audit. Electron is declared as a development dependency but its binary is shipped, so `npm audit --omit=dev` is not a sufficient shipped-runtime check.
+
+## Historical validation — 2026-10-08
+
+The following records the 2026-10-08 pins, findings and exposure assessment; it does not describe the current lockfile.
 
 Pinned build environment: Node 24.21.0 / npm 11.19.0. Electron 44.7.0 embeds Chromium 152.0.7977.130 and Node 24.21.0, observed from the downloaded runtime. electron-builder 26.17.0 and @electron/fuses 2.1.3 are exact development pins. Lockfiles are committed and ordinary builds use `npm ci`.
 
