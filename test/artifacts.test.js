@@ -12,7 +12,7 @@ function fixture(t) {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const image = "example-aaha-v1.0.0-x86_64.AppImage";
   fs.writeFileSync(path.join(root,image),"inert payload");
-  fs.writeFileSync(path.join(root,"BUILDINFO.json"),JSON.stringify({ repository:"https://github.com/example/example-aaha", app:"example-aaha", version:"1.0.0", templateVersion:"3.0.0", sourceCommit:"a".repeat(40), tag:"v1.0.0", lockfileSha256:"b".repeat(64), tools:{node:"v24.21.0",npm:"11.19.0"},electron:"44.7.0",architecture:"x64" }));
+  fs.writeFileSync(path.join(root,"BUILDINFO.json"),JSON.stringify({ repository:"https://github.com/example/example-aaha", app:"example-aaha", version:"1.0.0", templateVersion:"3.0.0", sourceCommit:"a".repeat(40), tag:"v1.0.0", lockfileSha256:"b".repeat(64), tools:{node:"v24.22.3",npm:"11.19.1"},electron:"44.11.6",architecture:"x64" }));
   fs.writeFileSync(path.join(root,"SHA256SUMS"),[image,"BUILDINFO.json"].map(name => `${crypto.createHash("sha256").update(fs.readFileSync(path.join(root,name))).digest("hex")}  ${name}\n`).join(""));
   const key=path.join(root,"key"); const pub=path.join(root,"release.pub");
   let r=spawnSync("minisign",["-G","-W","-s",key,"-p",pub],{encoding:"utf8"}); assert.equal(r.status,0,r.stderr);

@@ -2,7 +2,7 @@
 
 AAHA's Apache-2.0 template for Linux Electron web application wrappers. Template version **3.0.0**. A generated wrapper has its own version; the remote service has a separate release cycle.
 
-The scaffold uses plain JavaScript, Electron **44.7.0**, electron-builder **26.17.0**, and AppImage distribution. Build with **Node 24.21.0 / npm 11.19.0**, committed lockfiles and `npm ci`. Electron's bundled Node is distinct from build-time Node. Exact bundled runtime and actual runner/tool versions are recorded in `BUILDINFO.json`.
+The scaffold uses plain JavaScript, Electron **44.11.6**, electron-builder **26.18.1**, and AppImage distribution. Build with **Node 24.22.3 / npm 11.19.1**, committed lockfiles and `npm ci`. Electron's bundled Node is distinct from build-time Node. Exact bundled runtime and actual runner/tool versions are recorded in `BUILDINFO.json`.
 
 1. Copy `templates/app-definition.example.json` and choose application identity and exact HTTPS navigation, authentication and permission origins.
 2. Run `bash new-app.sh /absolute/new-repo /absolute/definition.json`.
@@ -12,7 +12,7 @@ The scaffold uses plain JavaScript, Electron **44.7.0**, electron-builder **26.1
 
 The installer selects exactly one AppImage, verifies its signed checksum manifest, stages and verifies it again, and extracts that same image. It never copies `dist/linux-unpacked` or elevates a sandbox helper. Linux launches require working unprivileged user namespaces. Root execution and sandbox-disabling inputs are rejected; unsupported hosts fail closed.
 
-See [dated dependency validation](DEPENDENCIES.md) for the remaining moderate build advisories.
+See [dependency validation](DEPENDENCIES.md) for the remaining moderate build advisories.
 
 Default installation: `~/.local/opt/aaha/<repoName>`. Validated custom roots remain supported with `--install-root /absolute/path/<repoName>`. Receipts and identity markers protect removal. `bash uninstall.sh` preserves profiles; `--purge` explicitly removes the configured profile only. Profiles use absolute `$XDG_CONFIG_HOME/<profileName>` or `$HOME/.config/<profileName>`. Configured legacy names migrate within that same root.
 

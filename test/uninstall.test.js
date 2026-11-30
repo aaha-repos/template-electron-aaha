@@ -288,7 +288,7 @@ esac
 test("signed installation verifies a separately supplied key without source-side build artifacts",t => {
   const f=createFixture(t);fs.rmSync(path.join(f.repo,"build"),{recursive:true});const key=path.join(f.root,"private.key"),pub=path.join(f.root,"public.pub");
   let r=spawnSync("minisign",["-G","-W","-s",key,"-p",pub],{encoding:"utf8"});assert.equal(r.status,0,r.stderr);
-  const info={app:config.repoName,version:require("../package.json").version,templateVersion:"3.0.0",repository:"https://github.com/example/fixture",sourceCommit:"a".repeat(40),tag:`v${require("../package.json").version}`,lockfileSha256:"b".repeat(64),tools:{node:process.version},electron:"44.7.0",architecture:"x64"};
+  const info={app:config.repoName,version:require("../package.json").version,templateVersion:"3.0.0",repository:"https://github.com/example/fixture",sourceCommit:"a".repeat(40),tag:`v${require("../package.json").version}`,lockfileSha256:"b".repeat(64),tools:{node:process.version},electron:"44.11.6",architecture:"x64"};
   fs.writeFileSync(path.join(f.repo,"dist/BUILDINFO.json"),JSON.stringify(info));
   fs.writeFileSync(path.join(f.repo,"dist/SHA256SUMS"),[path.basename(f.appImage),"BUILDINFO.json"].map(n=>`${crypto.createHash("sha256").update(fs.readFileSync(path.join(f.repo,"dist",n))).digest("hex")}  ${n}\n`).join(""));
   r=spawnSync("minisign",["-Sm",path.join(f.repo,"dist/SHA256SUMS"),"-s",key],{encoding:"utf8"});assert.equal(r.status,0,r.stderr);
